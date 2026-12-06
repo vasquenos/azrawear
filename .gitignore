@@ -11,3 +11,6 @@ Azrawebmodeller/
 __pycache__/
 Thumbs.db
 desktop.ini
+
+.vercel
+.env*
