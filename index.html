@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>azrawear</title>
+  <meta name="description" content="azrawear — minimal, performans odaklı kadın ve erkek giyim.">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body class="is-intro">
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="header">
+    <div class="announce" aria-label="Duyurular">
+      <button class="announce__arrow" data-announce="-1" aria-label="Önceki duyuru">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="announce__track">
+        <p class="is-active">4.000 TL üzeri ücretsiz kargo</p>
+        <p>Yeni üyelere ilk siparişte %10 indirim · HOSGELDIN10</p>
+        <p>30 gün içinde ücretsiz iade</p>
+        <p>Tüm kartlara 3 taksit, vade farksız</p>
+      </div>
+      <button class="announce__arrow" data-announce="1" aria-label="Sonraki duyuru">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="header__bar">
+      <button class="burger" id="burger" aria-label="Menüyü aç"><span></span><span></span></button>
+
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <a href="#/women" data-mega="women" class="nav__link">Kadın<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+        <a href="#/men" data-mega="men" class="nav__link">Erkek<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+        <a href="#/shop?sort=new" data-nav="new" class="nav__link">Yeni Gelenler</a>
+        <a href="#/shop?best=1" data-nav="best" class="nav__link">Çok Satanlar</a>
+        <a href="#/shop?sale=1" class="nav__link">İndirim</a>
+        <a href="#/page/beden-rehberi" data-mega="guides" class="nav__link">Rehberler<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+      </nav>
+
+      <a href="#/" class="logo" id="logo" aria-label="azrawear ana sayfa">
+        <img class="logo--dark" src="assets/logo/azrawear-black-trim.png" alt="azrawear">
+        <img class="logo--light" src="assets/logo/azrawear-white-trim.png" alt="" aria-hidden="true">
+      </a>
+
+      <div class="tools">
+        <form class="search" id="search" role="search" autocomplete="off">
+          <input type="search" id="searchInput" placeholder="Ara" aria-label="Ürün ara">
+          <button type="submit" aria-label="Ara" class="icon-btn">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          </button>
+          <div class="search__results" id="searchResults"></div>
+        </form>
+        <a href="#/favorites" class="icon-btn" aria-label="Favoriler">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.4 3.8 4 7.3 4c2 0 3.6 1.1 4.7 2.7C13.1 5.1 14.7 4 16.7 4c3.5 0 5.6 3.4 4.5 6.7C19.5 15.4 12 20 12 20z"/></svg>
+          <span class="badge" id="favBadge"></span>
+        </a>
+        <a href="#/account" class="icon-btn" aria-label="Hesabım">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </a>
+        <button class="icon-btn" id="cartBtn" aria-label="Sepet">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+          <span class="badge" id="cartBadge"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hover ile açılan kategori menüsü -->
+    <div class="mega" id="mega" aria-hidden="true"><div class="mega__inner" id="megaInner"></div></div>
+  </header>
+  <div class="mega-dim" id="megaDim"></div>
+
+  <!-- ================= SAYFA ================= -->
+  <main id="app"></main>
+  <footer class="footer" id="footer"></footer>
+
+  <!-- Mobil menü -->
+  <aside class="drawer drawer--left" id="mobileMenu" aria-label="Mobil menü"></aside>
+
+  <!-- Sepet çekmecesi -->
+  <aside class="drawer" id="cartDrawer" aria-label="Sepet">
+    <div class="drawer__head">
+      <h3>Sepetim <span id="drawerCount"></span></h3>
+      <button class="icon-btn" data-close aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__foot" id="drawerFoot"></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal__box" id="modalBox"></div></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <div class="cookie" id="cookie">
+    <p>Deneyiminizi iyileştirmek için zorunlu çerezler kullanıyoruz. Analitik çerezler yalnızca onayınızla çalışır. <a href="#/page/cerez-politikasi">Çerez Politikası</a></p>
+    <div class="cookie__btns">
+      <button class="btn btn--ghost btn--sm" data-cookie="essential">Yalnızca zorunlu</button>
+      <button class="btn btn--sm" data-cookie="all">Tümünü kabul et</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/data.js?v=12" defer></script>
+  <script src="js/garments.js?v=12" defer></script>
+  <script src="js/rack.js?v=12" defer></script>
+  <script src="js/store.js?v=12" defer></script>
+  <script src="js/app.js?v=12" defer></script>
+  <script src="js/pages.js?v=12" defer></script>
+  <script src="js/checkout.js?v=12" defer></script>
+  <script src="js/account.js?v=12" defer></script>
+  <script src="js/main.js?v=12" defer></script>
+</body>
+</html>

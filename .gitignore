@@ -1,0 +1,13 @@
+# Ham kaynak dosyalar (sitede kullanılan, küçültülmüş kopyaları assets/ içinde)
+Azrawebmodeller/
+/*.mp4
+/azra icon.ico
+/azrawear beyaz.png
+/azrawear siyah.png
+
+# Yerel ayarlar
+.claude/
+.vercel/
+__pycache__/
+Thumbs.db
+desktop.ini
