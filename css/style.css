@@ -925,3 +925,17 @@ img.ph--low { transform-origin: 50% 72%; }
   .feature::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(13,13,13,.75)); pointer-events: none; }
   .feature__txt { left: 22px; right: 22px; bottom: 28px; z-index: 1; }
 }
+
+/* ---------- Sepet: Yanında iyi gider ---------- */
+.upsell { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.upsell__head { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mid); margin-bottom: 14px; }
+.upsell__item { display: grid; grid-template-columns: 86px 1fr auto; gap: 16px; align-items: center; background: #e6eaea; padding: 12px 16px 12px 12px; }
+.upsell__img { aspect-ratio: 3 / 4; background: var(--light); display: grid; place-items: center; }
+.upsell__img svg { width: 100%; height: 100%; }
+.upsell__info { display: grid; gap: 3px; font-size: 13.5px; }
+.upsell__info b { font-weight: 500; }
+.upsell__info span { color: var(--mid); font-size: 12.5px; }
+.upsell__info em { font-style: normal; margin-top: 4px; }
+.upsell__in { font-size: 12px; color: var(--mid); white-space: nowrap; }
+#cartDrawer .upsell__item { grid-template-columns: 64px 1fr auto; gap: 12px; }
+@media (max-width: 480px) { .upsell__item { grid-template-columns: 64px 1fr; } .upsell__item > .btn, .upsell__in { grid-column: 1 / -1; } }

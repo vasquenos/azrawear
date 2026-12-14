@@ -153,5 +153,12 @@ AZRA.sampleReviews = [
   { name: 'Zeynep T.', stars: 5, text: 'Yıkamadan sonra formunu kaybetmedi. Bir rengini daha alacağım.' }
 ];
 
-AZRA.findProduct = id => AZRA.products.find(p => p.id === id);
+/* Sepette "Yanında iyi gider" olarak önerilen ek ürünler (mağaza listelerinde görünmez) */
+AZRA.extras = [
+  { id: 'x01', gender: 'unisex', cat: 'ekstra', type: 'box', box: true, name: 'Sürpriz Enerji Kutusu', price: 149,
+    colors: ['siyah'], sizes: ['Tek'], soldOut: [],
+    desc: 'Siyah azrawear kutusunda antrenman öncesi sürpriz bir enerji. İçinden ne çıkacağını kapıyı açınca göreceksin.' }
+];
+
+AZRA.findProduct = id => AZRA.products.find(p => p.id === id) || AZRA.extras.find(p => p.id === id);
 AZRA.catName = (gender, slug) => (AZRA.categories[gender].find(c => c.slug === slug) || {}).name || '';

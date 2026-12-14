@@ -277,15 +277,26 @@
       return `<div class="ship-bar">${t.freeLeft > 0 ? `Ücretsiz kargo için <b>${AZRA.fmt(t.freeLeft)}</b> daha ekleyin.` : 'Siparişiniz <b>ücretsiz kargo</b> kapsamında.'}<div class="track"><b style="width:${pct}%"></b></div></div>`;
     },
     lineHTML(i, opts = {}) {
+      const box = i.p.box, href = `#/product/${i.p.id}?c=${i.color}`;
       return `<div class="line-item">
-        <a class="thumb" href="#/product/${i.p.id}?c=${i.color}">${AZRA.productVisual(i.p, i.color)}</a>
+        ${box ? `<span class="thumb">${AZRA.productVisual(i.p, i.color)}</span>` : `<a class="thumb" href="${href}">${AZRA.productVisual(i.p, i.color)}</a>`}
         <div>
-          <div class="line-item__top"><a href="#/product/${i.p.id}?c=${i.color}">${esc(i.p.name)}</a><span>${AZRA.fmt(i.line)}</span></div>
-          <p class="line-item__meta">${AZRA.colors[i.color].name} · Beden ${i.size}${opts.readonly ? ' · ' + i.qty + ' adet' : ''}</p>
+          <div class="line-item__top">${box ? `<span>${esc(i.p.name)}</span>` : `<a href="${href}">${esc(i.p.name)}</a>`}<span>${AZRA.fmt(i.line)}</span></div>
+          <p class="line-item__meta">${box ? 'İçeriği sürpriz · Tek ebat' : `${AZRA.colors[i.color].name} · Beden ${i.size}`}${opts.readonly ? ' · ' + i.qty + ' adet' : ''}</p>
           ${opts.readonly ? '' : `<div class="line-item__bottom">
             <div class="qty"><button data-qty="${i.key}" data-d="-1" aria-label="Azalt">−</button><span>${i.qty}</span><button data-qty="${i.key}" data-d="1" aria-label="Arttır">+</button></div>
             <button class="remove" data-remove="${i.key}">Kaldır</button></div>`}
         </div></div>`;
+    },
+    /* Sepet: ödemeye geçmeden önce "Yanında iyi gider" önerisi */
+    upsellHTML() {
+      const inCart = id => Store.cart().some(i => i.id === id);
+      return `<div class="upsell"><p class="upsell__head">Yanında iyi gider</p>
+        ${AZRA.extras.map(p => `<div class="upsell__item">
+          <div class="upsell__img">${AZRA.productVisual(p)}</div>
+          <div class="upsell__info"><b>${esc(p.name)}</b><span>İçinde ne var? Kapıyı açınca göreceksin.</span><em>${AZRA.fmt(p.price)}</em></div>
+          ${inCart(p.id) ? `<span class="upsell__in">Sepette ✓</span>` : `<button class="btn btn--sm" data-upsell="${p.id}">Ekle</button>`}
+        </div>`).join('')}</div>`;
     },
     renderDrawer() {
       const lines = Store.cartLines();
@@ -296,7 +307,7 @@
         $('#drawerFoot').innerHTML = ''; return;
       }
       const t = Store.totals();
-      $('#drawerBody').innerHTML = this.shipBarHTML(t) + lines.map(i => this.lineHTML(i)).join('');
+      $('#drawerBody').innerHTML = this.shipBarHTML(t) + lines.map(i => this.lineHTML(i)).join('') + this.upsellHTML();
       $('#drawerFoot').innerHTML = `
         ${t.discount ? `<div class="sum-row disc"><span>İndirim (${t.coupon.code})</span><span>−${AZRA.fmt(t.discount)}</span></div>` : ''}
         <div class="sum-row" style="font-size:15px;margin-bottom:4px"><span>Ara toplam</span><b style="font-weight:500">${AZRA.fmt(t.subtotal - t.discount)}</b></div>
@@ -403,6 +414,14 @@
           const p = AZRA.findProduct(q.dataset.quick);
           Store.addToCart(p.id, q.dataset.color, q.dataset.size, 1);
           this.addedToCart(p, q.dataset.color, q.dataset.size);
+          return;
+        }
+        const up = e.target.closest('[data-upsell]');
+        if (up) {
+          const p = AZRA.findProduct(up.dataset.upsell);
+          Store.addToCart(p.id, p.colors[0], p.sizes[0], 1);
+          if (this.state.route === 'cart') this.route();
+          this.toast(`${p.name} sepete eklendi.`);
           return;
         }
         const qt = e.target.closest('[data-qty]');

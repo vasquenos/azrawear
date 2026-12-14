@@ -98,8 +98,30 @@
   /* Ürün görseli: fotoğraf varsa onu, yoksa çizimi döndürür
      view: front | back | detail | detail-low | zoom */
   function photoSrc(p, color, back) { return `assets/products/${p.photo}-${color}${back ? '-back' : ''}.webp?v=4`; }
+  /* Sürpriz Enerji Kutusu: izometrik siyah azrawear kutusu */
+  function boxSVG() {
+    return `<svg class="energy-box" viewBox="0 0 200 240" role="img" aria-label="Sürpriz Enerji Kutusu">
+      <ellipse cx="100" cy="212" rx="74" ry="10" fill="#0d0d0d" opacity=".12"/>
+      <polygon points="30,98 100,133 100,206 30,171" fill="#0d0d0d"/>
+      <polygon points="100,133 170,98 170,171 100,206" fill="#1c1c1c"/>
+      <polygon points="100,60 170,95 100,130 30,95" fill="#2b2b2b"/>
+      <polygon points="30,95 100,130 100,135 30,100" fill="#111"/>
+      <polygon points="100,130 170,95 170,100 100,135" fill="#262626"/>
+      <polyline points="30,100 100,135 170,100" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+      <polygon points="62,76 72,71 142,106 132,111" fill="#edf0f0" opacity=".9"/>
+      <polygon points="132,114 142,109 142,185 132,190" fill="#edf0f0" opacity=".9"/>
+      <g transform="matrix(1,0.5,0,1,0,0)">
+        <path transform="translate(59,97) scale(.75)" fill="#edf0f0" d="M9 0 L0 17 H7 L4 30 L16 11 H9 L13 0 Z"/>
+        <text x="65" y="134" text-anchor="middle" fill="#edf0f0" font-family="Futura, Jost, sans-serif" font-size="8.5" letter-spacing="1.2" font-weight="500">azrawear</text>
+        <text x="65" y="144" text-anchor="middle" fill="#9a9f9f" font-family="Futura, Jost, sans-serif" font-size="4.8" letter-spacing=".8">SÜRPRİZ ENERJİ</text>
+      </g>
+      <g transform="translate(100,95)"><ellipse rx="15" ry="7.5" fill="#edf0f0"/><text y="3.2" text-anchor="middle" font-family="Futura, Jost, sans-serif" font-size="10" font-weight="600" fill="#0d0d0d">?</text></g>
+    </svg>`;
+  }
+
   function productVisual(p, color, view) {
     color = color || p.colors[0];
+    if (p.box) return boxSVG();
     if (p.photo) {
       const back = view === 'back' && p.back;
       const cls = view === 'detail' ? ' ph--detail' : view === 'detail-low' ? ' ph--detail ph--low' : '';

@@ -469,7 +469,7 @@
     ctx.el.innerHTML = `<div class="page container">
       <h1 class="page-title" style="margin-bottom:30px">Sepetim <span class="muted" style="font-size:.5em">(${Store.cartCount()} ürün)</span></h1>
       <div class="cart-page">
-        <div>${App.shipBarHTML(t)}${lines.map(i => App.lineHTML(i)).join('')}
+        <div>${App.shipBarHTML(t)}${lines.map(i => App.lineHTML(i)).join('')}${App.upsellHTML()}
           <div style="display:flex;justify-content:space-between;margin-top:24px;flex-wrap:wrap;gap:12px"><a class="arrow-link" href="#/shop?g=${App.state.gender || 'women'}">← Alışverişe devam et</a><button class="remove" id="clearCart">Sepeti boşalt</button></div>
         </div>
         <aside class="summary">${summaryHTML(t, true)}
