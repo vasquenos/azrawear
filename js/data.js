@@ -155,7 +155,7 @@ AZRA.sampleReviews = [
 
 /* Sepette "Yanında iyi gider" olarak önerilen ek ürünler (mağaza listelerinde görünmez) */
 AZRA.extras = [
-  { id: 'x01', gender: 'unisex', cat: 'ekstra', type: 'box', box: true, name: 'Sürpriz Enerji Kutusu', price: 149,
+  { id: 'x01', gender: 'unisex', cat: 'ekstra', type: 'box', box: true, name: 'Sürpriz Enerji Kutusu', price: 0, maxQty: 1,
     colors: ['siyah'], sizes: ['Tek'], soldOut: [],
     desc: 'Siyah azrawear kutusunda antrenman öncesi sürpriz bir enerji. İçinden ne çıkacağını kapıyı açınca göreceksin.' }
 ];

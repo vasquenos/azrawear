@@ -281,10 +281,10 @@
       return `<div class="line-item">
         ${box ? `<span class="thumb">${AZRA.productVisual(i.p, i.color)}</span>` : `<a class="thumb" href="${href}">${AZRA.productVisual(i.p, i.color)}</a>`}
         <div>
-          <div class="line-item__top">${box ? `<span>${esc(i.p.name)}</span>` : `<a href="${href}">${esc(i.p.name)}</a>`}<span>${AZRA.fmt(i.line)}</span></div>
+          <div class="line-item__top">${box ? `<span>${esc(i.p.name)}</span>` : `<a href="${href}">${esc(i.p.name)}</a>`}<span>${i.line ? AZRA.fmt(i.line) : 'Ücretsiz'}</span></div>
           <p class="line-item__meta">${box ? 'İçeriği sürpriz · Tek ebat' : `${AZRA.colors[i.color].name} · Beden ${i.size}`}${opts.readonly ? ' · ' + i.qty + ' adet' : ''}</p>
           ${opts.readonly ? '' : `<div class="line-item__bottom">
-            <div class="qty"><button data-qty="${i.key}" data-d="-1" aria-label="Azalt">−</button><span>${i.qty}</span><button data-qty="${i.key}" data-d="1" aria-label="Arttır">+</button></div>
+            ${i.p.maxQty === 1 ? '<span class="muted" style="font-size:12px">Hediye · 1 adet</span>' : `<div class="qty"><button data-qty="${i.key}" data-d="-1" aria-label="Azalt">−</button><span>${i.qty}</span><button data-qty="${i.key}" data-d="1" aria-label="Arttır">+</button></div>`}
             <button class="remove" data-remove="${i.key}">Kaldır</button></div>`}
         </div></div>`;
     },
@@ -294,7 +294,7 @@
       return `<div class="upsell"><p class="upsell__head">Yanında iyi gider</p>
         ${AZRA.extras.map(p => `<div class="upsell__item">
           <div class="upsell__img">${AZRA.productVisual(p)}</div>
-          <div class="upsell__info"><b>${esc(p.name)}</b><span>İçinde ne var? Kapıyı açınca göreceksin.</span><em>${AZRA.fmt(p.price)}</em></div>
+          <div class="upsell__info"><b>${esc(p.name)}</b><span>Siparişine hediye. İçinde ne var? Kapıyı açınca göreceksin.</span><em>${p.price ? AZRA.fmt(p.price) : 'Ücretsiz'}</em></div>
           ${inCart(p.id) ? `<span class="upsell__in">Sepette ✓</span>` : `<button class="btn btn--sm" data-upsell="${p.id}">Ekle</button>`}
         </div>`).join('')}</div>`;
     },
