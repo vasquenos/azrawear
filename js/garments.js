@@ -117,17 +117,20 @@
     const pat = (pid, tf) => `<pattern id="${pid}" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="${tf}"><rect width="50" height="50" fill="#1e4b2d"/>${tile}</pattern>`;
     return `<svg class="energy-box" viewBox="0 0 200 240" role="img" aria-label="Sürpriz Enerji Kutusu">
       <defs><clipPath id="${id}c"><circle r="4.8"/></clipPath>
-        ${pat(id + 'f', 'translate(-6,112) scale(.9)')}${pat(id + 't', 'translate(10,92) scale(.9,.46)')}</defs>
-      <ellipse cx="100" cy="191" rx="92" ry="8" fill="#0d0d0d" opacity=".14"/>
-      <rect x="20" y="144" width="160" height="43" fill="url(#${id}f)"/>
-      <rect x="20" y="144" width="160" height="43" fill="#000" opacity=".16"/>
-      <rect x="20" y="144" width="160" height="6" fill="#000" opacity=".28"/>
-      <rect x="20" y="185.5" width="160" height="1.5" fill="#ece6dc"/>
-      <polygon points="40,92 160,92 188,116 12,116" fill="url(#${id}t)"/>
-      <polygon points="40,92 160,92 188,116 12,116" fill="#fff" opacity=".06"/>
-      <rect x="12" y="116" width="176" height="29" fill="url(#${id}f)"/>
-      <rect x="12" y="116" width="176" height="29" fill="#000" opacity=".05"/>
-      <line x1="12" y1="116.4" x2="188" y2="116.4" stroke="#fff" stroke-opacity=".25" stroke-width=".8"/>
+        ${pat(id + 'l', 'matrix(.72,.36,0,.72,30,98)')}${pat(id + 'r', 'matrix(.72,-.36,0,.72,100,133)')}${pat(id + 't', 'matrix(.72,.36,-.72,.36,100,60)')}</defs>
+      <ellipse cx="100" cy="212" rx="74" ry="10" fill="#0d0d0d" opacity=".14"/>
+      <polygon points="30,98 100,133 100,206 30,171" fill="url(#${id}l)"/>
+      <polygon points="30,98 100,133 100,206 30,171" fill="#000" opacity=".22"/>
+      <polygon points="100,133 170,98 170,171 100,206" fill="url(#${id}r)"/>
+      <polygon points="100,133 170,98 170,171 100,206" fill="#000" opacity=".08"/>
+      <polygon points="100,60 170,95 100,130 30,95" fill="url(#${id}t)"/>
+      <polygon points="100,60 170,95 100,130 30,95" fill="#fff" opacity=".06"/>
+      <polygon points="30,95 100,130 100,135 30,100" fill="url(#${id}l)"/>
+      <polygon points="30,95 100,130 100,135 30,100" fill="#000" opacity=".12"/>
+      <polygon points="100,130 170,95 170,100 100,135" fill="url(#${id}r)"/>
+      <polyline points="30,100 100,135 170,100" fill="none" stroke="#0e2716" stroke-width="1.2" opacity=".7"/>
+      <polyline points="30,95 100,130 170,95" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/>
+      <line x1="100" y1="135" x2="100" y2="206" stroke="#fff" stroke-opacity=".1" stroke-width=".8"/>
     </svg>`;
   }
 
