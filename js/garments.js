@@ -98,24 +98,36 @@
   /* Ürün görseli: fotoğraf varsa onu, yoksa çizimi döndürür
      view: front | back | detail | detail-low | zoom */
   function photoSrc(p, color, back) { return `assets/products/${p.photo}-${color}${back ? '-back' : ''}.webp?v=4`; }
-  /* Sürpriz Enerji Kutusu: izometrik siyah azrawear kutusu */
+  /* Sürpriz Enerji Kutusu: yılbaşı desenli, kapaklı hediye kutusu */
+  let boxN = 0;
   function boxSVG() {
+    const id = 'xb' + (++boxN);
+    const star = (cx, cy, R, r, n = 6) => Array.from({ length: n * 2 }, (_, i) => {
+      const a = Math.PI * i / n - Math.PI / 2, k = i % 2 ? r : R;
+      return (cx + k * Math.cos(a)).toFixed(1) + ',' + (cy + k * Math.sin(a)).toFixed(1);
+    }).join(' ');
+    const flower = (x, y, R) => `<polygon points="${star(x, y, R, R * .42)}" fill="#c92a30"/><circle cx="${x}" cy="${y}" r="${R * .22}" fill="#f6ecdd"/>`;
+    const santa = (x, y) => `<g transform="translate(${x},${y}) scale(1.35)"><ellipse rx="6.4" ry="5.6" fill="#f7efe3" stroke="#d9934f" stroke-width=".8"/><circle cy="1" r="2.8" fill="#f0b48a"/><path d="M-4.6 -1.2 Q0 -7.5 4.6 -1.2 Z" fill="#d22f33"/><rect x="-4.8" y="-1.6" width="9.6" height="1.5" rx=".7" fill="#fff"/><circle cx="-1" cy="1" r=".45" fill="#3a2a22"/><circle cx="1" cy="1" r=".45" fill="#3a2a22"/><circle cy="2.3" r=".6" fill="#e0574f"/></g>`;
+    const ball = (x, y, r) => `<g transform="translate(${x},${y})"><circle r="${r}" fill="#f4eee6"/><g clip-path="url(#${id}c)"><rect x="${-r}" y="${-r}" width="${r * .45}" height="${r * 2}" fill="#d63a3a"/><rect x="${-r * .2}" y="${-r}" width="${r * .45}" height="${r * 2}" fill="#d63a3a"/><rect x="${r * .6}" y="${-r}" width="${r * .45}" height="${r * 2}" fill="#d63a3a"/></g></g>`;
+    const candy = (x, y) => `<g transform="translate(${x},${y}) rotate(-25)"><polygon points="-6,-2 -3.4,0 -6,2" fill="#d63a3a"/><polygon points="6,-2 3.4,0 6,2" fill="#d63a3a"/><ellipse rx="3.6" ry="2.3" fill="#f4eee6"/><path d="M-2 -2.1 L-.6 2.2 M.8 -2.2 L2.2 2" stroke="#d63a3a" stroke-width="1.1"/></g>`;
+    const leaf = (x, y, rot) => `<ellipse cx="${x}" cy="${y}" rx="3.8" ry="1.7" fill="#6aa552" transform="rotate(${rot} ${x} ${y})"/>`;
+    const dot = (x, y, c, r = .9) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+    const tile = flower(11, 11, 8.5) + santa(36, 13) + ball(32, 36, 4.8) + candy(11, 33) + leaf(22, 23, -30) + leaf(44, 24, 20)
+      + dot(21, 4, '#f6ecdd') + dot(3, 22, '#d63a3a', 1.2) + dot(23, 41, '#8fc65a', 1.1) + dot(42, 44, '#f6ecdd') + dot(47, 5, '#8fc65a') + dot(16, 47, '#f6ecdd', .7);
+    const pat = (pid, tf) => `<pattern id="${pid}" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="${tf}"><rect width="50" height="50" fill="#1e4b2d"/>${tile}</pattern>`;
     return `<svg class="energy-box" viewBox="0 0 200 240" role="img" aria-label="Sürpriz Enerji Kutusu">
-      <ellipse cx="100" cy="212" rx="74" ry="10" fill="#0d0d0d" opacity=".12"/>
-      <polygon points="30,98 100,133 100,206 30,171" fill="#0d0d0d"/>
-      <polygon points="100,133 170,98 170,171 100,206" fill="#1c1c1c"/>
-      <polygon points="100,60 170,95 100,130 30,95" fill="#2b2b2b"/>
-      <polygon points="30,95 100,130 100,135 30,100" fill="#111"/>
-      <polygon points="100,130 170,95 170,100 100,135" fill="#262626"/>
-      <polyline points="30,100 100,135 170,100" fill="none" stroke="#3a3a3a" stroke-width="1"/>
-      <polygon points="62,76 72,71 142,106 132,111" fill="#edf0f0" opacity=".9"/>
-      <polygon points="132,114 142,109 142,185 132,190" fill="#edf0f0" opacity=".9"/>
-      <g transform="matrix(1,0.5,0,1,0,0)">
-        <path transform="translate(59,97) scale(.75)" fill="#edf0f0" d="M9 0 L0 17 H7 L4 30 L16 11 H9 L13 0 Z"/>
-        <text x="65" y="134" text-anchor="middle" fill="#edf0f0" font-family="Futura, Jost, sans-serif" font-size="8.5" letter-spacing="1.2" font-weight="500">azrawear</text>
-        <text x="65" y="144" text-anchor="middle" fill="#9a9f9f" font-family="Futura, Jost, sans-serif" font-size="4.8" letter-spacing=".8">SÜRPRİZ ENERJİ</text>
-      </g>
-      <g transform="translate(100,95)"><ellipse rx="15" ry="7.5" fill="#edf0f0"/><text y="3.2" text-anchor="middle" font-family="Futura, Jost, sans-serif" font-size="10" font-weight="600" fill="#0d0d0d">?</text></g>
+      <defs><clipPath id="${id}c"><circle r="4.8"/></clipPath>
+        ${pat(id + 'f', 'translate(-6,112) scale(.9)')}${pat(id + 't', 'translate(10,92) scale(.9,.46)')}</defs>
+      <ellipse cx="100" cy="191" rx="92" ry="8" fill="#0d0d0d" opacity=".14"/>
+      <rect x="20" y="144" width="160" height="43" fill="url(#${id}f)"/>
+      <rect x="20" y="144" width="160" height="43" fill="#000" opacity=".16"/>
+      <rect x="20" y="144" width="160" height="6" fill="#000" opacity=".28"/>
+      <rect x="20" y="185.5" width="160" height="1.5" fill="#ece6dc"/>
+      <polygon points="40,92 160,92 188,116 12,116" fill="url(#${id}t)"/>
+      <polygon points="40,92 160,92 188,116 12,116" fill="#fff" opacity=".06"/>
+      <rect x="12" y="116" width="176" height="29" fill="url(#${id}f)"/>
+      <rect x="12" y="116" width="176" height="29" fill="#000" opacity=".05"/>
+      <line x1="12" y1="116.4" x2="188" y2="116.4" stroke="#fff" stroke-opacity=".25" stroke-width=".8"/>
     </svg>`;
   }
 
